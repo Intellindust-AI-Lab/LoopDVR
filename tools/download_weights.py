@@ -9,16 +9,27 @@ Download the v1.0 inference checkpoints into the repository's weights directory.
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import urlretrieve
-
+import argparse
 
 RELEASE = "https://github.com/Siruuui/LoopDVR_Weights/releases/download/v1.0"
 WEIGHTS = Path(__file__).resolve().parents[1] / "weights"
 
 
-def download_weights():
+def download_weights(task_type : str,
+                     model_size: str
+                     ):
     WEIGHTS.mkdir(parents=True, exist_ok=True)
-    for model in ("loopdet", "loopseg", "looppose"):
-        for size in ("s", "m", "l", "x"):
+    if task_type == "all":
+        models = "loopdet loopseg looppose".split()
+    else:
+        models = [f"loop{task_type}"]
+
+    if model_size == "all":
+        sizes = "s m l x".split()
+    else:
+        sizes = model_size
+    for model in models:
+        for size in sizes:
             path = WEIGHTS / f"{model}-{size}.pth"
             if path.is_file() and path.stat().st_size > 0:
                 continue
