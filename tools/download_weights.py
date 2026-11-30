@@ -15,8 +15,8 @@ RELEASE = "https://github.com/Siruuui/LoopDVR_Weights/releases/download/v1.0"
 WEIGHTS = Path(__file__).resolve().parents[1] / "weights"
 
 
-def download_weights(task_type : str,
-                     model_size: str
+def download_weights(task_type : str = "all",
+                     model_size: str = "all"
                      ):
     WEIGHTS.mkdir(parents=True, exist_ok=True)
     if task_type == "all":
