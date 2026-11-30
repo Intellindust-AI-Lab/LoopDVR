@@ -33,7 +33,7 @@ def main():
     config = load_config(args.config)
     model = build_model(config, args.weights, args.device)
     with Image.open(args.input) as image:
-        prediction = predict_image(model, config, image)
+        prediction = predict_image(model, config, image, threshold=args.threshold)
         result = draw_predictions(image, prediction, args.threshold)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     result.save(args.output)
