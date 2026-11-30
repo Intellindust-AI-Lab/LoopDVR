@@ -32,4 +32,14 @@ def download_weights():
 
 
 if __name__ == "__main__":
-    download_weights()
+    ap = argparse.ArgumentParser(prog="LoopVDR",
+                                 description="Perform detection, segmentation and pose estimation tasks on images.")
+    ap.add_argument("--task-type", choices="det seg pose all".split(),
+                    default="all", type=str, help="Type of image understanding task to perform. Can be: det (detection), seg (segmentation) and pose (pose estimation)")
+    ap.add_argument("model-size", type=str, default="all", choices="s m l x all".split(),
+                    help="Size of the model to download weights for. s=small, m=medium, l=large, x=extra large")
+
+    args = ap.parse_args()
+    download_weights(task_type = args.task_type,
+                     model_size= args.model_size
+                     )
