@@ -21,8 +21,15 @@ from loopdvr.visualization import draw_predictions
 
 def main():
     parser = argparse.ArgumentParser(description="Run a LoopDVR model on one image.")
-    for name in ("config", "weights", "input", "output"):
+    for name in ("config", "weights"):
         parser.add_argument("--" + name, required=True, type=Path)
+
+    parser.add_argument("--input", type=Path, 
+                        default="assets/image1.jpg",
+                        help="The input image to perform the task on")
+    parser.add_argument("--output", type=Path, 
+                        default="bboxes.jpg",
+                        help="The output filepath of the image after processing")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--threshold", type=float, default=0.4, help="Minimum score for display")
     args = parser.parse_args()
