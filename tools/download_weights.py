@@ -47,7 +47,7 @@ if __name__ == "__main__":
                                  description="Perform detection, segmentation and pose estimation tasks on images.")
     ap.add_argument("--task-type", choices="det seg pose all".split(),
                     default="all", type=str, help="Type of image understanding task to perform. Can be: det (detection), seg (segmentation) and pose (pose estimation)")
-    ap.add_argument("model-size", type=str, default="all", choices="s m l x all".split(),
+    ap.add_argument("--model-size", type=str, default="all", choices="s m l x all".split(),
                     help="Size of the model to download weights for. s=small, m=medium, l=large, x=extra large")
 
     args = ap.parse_args()
