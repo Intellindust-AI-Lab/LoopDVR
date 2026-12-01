@@ -32,8 +32,8 @@ def image_transform(config):
 
 
 @torch.inference_mode()
-def predict_image(model, config, image):
+def predict_image(model, config, image, threshold=None):
     device = next(model.parameters()).device
     tensor = image_transform(config)(image.convert("RGB")).unsqueeze(0).to(device)
     sizes = torch.tensor([image.size], device=device)
-    return postprocess(model(tensor), sizes, config["task"])[0]
+    return postprocess(model(tensor), sizes, config["task"], score_threshold=threshold)[0]
