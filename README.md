@@ -132,6 +132,8 @@ python tools/infer.py \
 
 Use `--device cpu` for CPU inference. The `--threshold` option controls the
 display score threshold (default 0.4).
+You can also point `--input` and `--output` to test images listed under `assets` to test on them.
+Video inputs are also supported. Supported video formats include `mp4`, `avi`, `hvec`, `mov`, `mkv` and `wemb`
 
 
 <details>
