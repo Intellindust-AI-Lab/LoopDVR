@@ -101,10 +101,14 @@ pip install -r requirements.txt
 
 ### ⏬ Download weights
 
-**Option 1**: Download all model weights automatically:
+**Option 1**: Download model weights automatically:
 
 ```bash
+# Download all weights
 python tools/download_weights.py
+
+# Download LoopDet-S only (tasks: det / seg / pose)
+python tools/download_weights.py --task-type det --model-size s
 ```
 
 **Option 2**: Download the model weights you need from any of the following sources and place them in `./weights` folder:
