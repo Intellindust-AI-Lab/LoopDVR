@@ -51,10 +51,10 @@ class MLP(nn.Module):
 
 
 class Gate(nn.Module):
-    def __init__(self, dim):
+    def __init__(self, dim, norm_layer=nn.LayerNorm):
         super().__init__()
         self.gate = nn.Linear(2 * dim, 2 * dim)
-        self.norm = nn.LayerNorm(dim)
+        self.norm = norm_layer(dim)
 
     def forward(self, first, second):
         weights = self.gate(torch.cat([first, second], dim=-1)).sigmoid()

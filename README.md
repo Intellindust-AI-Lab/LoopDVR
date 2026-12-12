@@ -4,9 +4,10 @@
 <h2>Looped Transformer for Efficient Dense Visual Recognition</h2>
 <p align="center">
   <a href="https://arxiv.org/pdf/2611.32067"><img src="https://img.shields.io/badge/arXiv-2611.32067-B31B1B.svg" alt="arXiv"></a>
-  <a href="https://www.alphaxiv.org/pdf/2611.32067"><img src="https://img.shields.io/badge/alphaXiv-2611.32067-8250DF.svg" alt="alphaXiv"></a>
-  <a href="https://siruuui.github.io/LoopDVR/"><img src="https://img.shields.io/badge/Webpage-LoopDVR-007EC6.svg" alt="Webpage"></a>
-  <a href="https://siruuui.github.io/LoopDVR/loopdet-camera/"><img src="https://img.shields.io/badge/Live%20Demo-Online-2EA44F.svg" alt="Live Demo"></a>
+  <a href="https://www.alphaxiv.org/pdf/2611.32067"><img src="https://img.shields.io/badge/alphaXiv-Paper-8250DF.svg" alt="alphaXiv"></a>
+  <a href="https://siruuui.github.io/LoopDVR/"><img src="https://img.shields.io/badge/Web-Page-007EC6.svg" alt="Webpage"></a>
+  <a href="https://siruuui.github.io/LoopDVR/loopdet-camera/"><img src="https://img.shields.io/badge/Demo-Live-2EA44F.svg" alt="Live Demo"></a>
+  <a href="https://lnkd.in/p/g4-PYyBM"><img src="https://img.shields.io/badge/LinkedIn-Post-0A66C2.svg" alt="LinkedIn Post"></a>
 </p>
 
 
@@ -31,8 +32,9 @@
 ## 📋 TODO
 - [ ] If you find LoopDVR useful or interesting, please give us a Star🌟! Your support drives us to keep improving.
 - [ ] Fix bugs (If you encounter any issues, please feel free to open an issue or contact me! 🙏)
-- [x] 🔥 Release `paper`!
-- [x] 🔥 Release `inference code` and `pretrained weights`!
+- [x] [2026.12.12] Release `Loop-DEIMv2`!
+- [x] [2026.11.25] 🔥 Release `paper`!
+- [x] [2026.11.24] 🔥 Release `inference code` and `pretrained weights`!
 
 ## 👀 Visualization Results
 
@@ -63,6 +65,7 @@ https://github.com/user-attachments/assets/73c1c8a5-d821-41e2-bb86-c9da4150077a
 | LoopDet-L | 23.4 | 47.3 | 158.9 | 2.82 | 56.6 | [model](https://github.com/Siruuui/LoopDVR_Weights/releases/download/v1.0/loopdet-l.pth) |
 | LoopDet-X | 35.1 | 69.8 | 216.2 | 3.33 | 57.5 | [model](https://github.com/Siruuui/LoopDVR_Weights/releases/download/v1.0/loopdet-x.pth) |
 
+
 ### Instance Segmentation
 
 | Model | Params (M) | Peak mem. (MiB) | GFLOPs | **Latency (ms)** | AP | Checkpoint |
@@ -80,6 +83,15 @@ https://github.com/user-attachments/assets/73c1c8a5-d821-41e2-bb86-c9da4150077a
 | LoopPose-M | 14.6 | 39.5 | 98.3 | 3.24 | 71.8 | [model](https://github.com/Siruuui/LoopDVR_Weights/releases/download/v1.0/looppose-m.pth) |
 | LoopPose-L | 24.6 | 58.7 | 169.1 | 3.98 | 72.9 | [model](https://github.com/Siruuui/LoopDVR_Weights/releases/download/v1.0/looppose-l.pth) |
 | LoopPose-X | 36.3 | 82.0 | 229.7 | 4.46 | 74.3 | [model](https://github.com/Siruuui/LoopDVR_Weights/releases/download/v1.0/looppose-x.pth) |
+
+### Loop-DEIMv2 Object Detection
+
+| Model | Params (M) | Peak mem. (MiB) | GFLOPs | Latency (ms) | AP | Checkpoint |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Loop-DEIMv2-S | 7.0 | 16.0 | 52.6 | 1.71 | 50.0 | [model](https://github.com/Siruuui/LoopDVR/releases/download/v1.1/loopdeimv2-s.pth) |
+| Loop-DEIMv2-M | 13.6 | 28.5 | 89.4 | 2.33 | 53.0 | [model](https://github.com/Siruuui/LoopDVR/releases/download/v1.1/loopdeimv2-m.pth) |
+| Loop-DEIMv2-L | 23.1 | 46.7 | 156.1 | 2.88 | 56.2 | [model](https://github.com/Siruuui/LoopDVR/releases/download/v1.1/loopdeimv2-l.pth) |
+| Loop-DEIMv2-X | 35.7 | 71.8 | 211.4 | 3.82 | 57.0 | [model](https://github.com/Siruuui/LoopDVR/releases/download/v1.1/loopdeimv2-x.pth) |
 
 
 ## 🚀 Getting Started
@@ -107,7 +119,7 @@ pip install -r requirements.txt
 # Download all weights
 python tools/download_weights.py
 
-# Download LoopDet-S only (tasks: det / seg / pose)
+# Download LoopDet-S only (tasks: det / seg / pose / deimv2)
 python tools/download_weights.py --task-type det --model-size s
 ```
 
@@ -156,7 +168,7 @@ Evaluation runs in FP32, using batch size 4 by default.
 
 ## ❤️ Acknowledgements
 
-We thank the authors of the following open-source projects that made this work possible: [EdgeCrafter](https://github.com/Intellindust-AI-Lab/EdgeCrafter), [RF-DETR](https://github.com/roboflow/rf-detr),  [Raptor](https://github.com/KempnerInstitute/raptor), and [SReT](https://github.com/szq0214/sret).
+We thank the authors of the following open-source projects that made this work possible: [EdgeCrafter](https://github.com/Intellindust-AI-Lab/EdgeCrafter), [DEIMv2](https://github.com/Intellindust-AI-Lab/DEIMv2), [RF-DETR](https://github.com/roboflow/rf-detr),  [Raptor](https://github.com/KempnerInstitute/raptor), and [SReT](https://github.com/szq0214/sret).
 
 ## 📚 Citation
 
@@ -170,3 +182,13 @@ If you find this project useful in your research, please consider citing:
   year={2026},
 }
 ```
+
+## ⭐️Star History
+
+<a href="https://www.star-history.com/?type=date&repos=Intellindust-AI-Lab%2FLoopDVR">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Intellindust-AI-Lab/LoopDVR&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Intellindust-AI-Lab/LoopDVR&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=Intellindust-AI-Lab/LoopDVR&type=date&legend=top-left" />
+ </picture>
+</a>

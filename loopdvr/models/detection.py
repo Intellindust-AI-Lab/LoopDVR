@@ -111,6 +111,9 @@ class BoxGroups(nn.Module):
 
 
 class DetectionDecoder(nn.Module):
+    groups_type = BoxGroups
+    grouped_bbox_heads = False
+
     def __init__(self, hidden_dim, dim_feedforward, adapter_hidden_dim, num_queries, eval_spatial_size,
                  num_classes=80, num_points=(3, 6, 3), group_sizes=(2, 2), feat_strides=(8, 16, 32),
                  nhead=8, reg_max=32, reg_scale=4, activation="silu", mask_downsample_ratio=None):
@@ -124,14 +127,17 @@ class DetectionDecoder(nn.Module):
         self.reg_scale = nn.Parameter(torch.tensor([reg_scale], dtype=torch.float32), requires_grad=False)
         mask_head = (SegmentationHead(hidden_dim, eval_spatial_size, mask_downsample_ratio)
                      if mask_downsample_ratio is not None else None)
-        self.decoder = BoxGroups(hidden_dim, dim_feedforward, adapter_hidden_dim, nhead, num_points,
+        self.decoder = self.groups_type(hidden_dim, dim_feedforward, adapter_hidden_dim, nhead, num_points,
                                  activation, group_sizes, reg_max, self.reg_scale, self.up, mask_head)
         self.enc_score_head = nn.Linear(hidden_dim, num_classes)
         self.enc_bbox_head = MLP(hidden_dim, hidden_dim, 4, 3, activation)
         self.query_pos_head = MLP(4, hidden_dim, hidden_dim, 3, activation)
         self.pre_bbox_head = MLP(hidden_dim, hidden_dim, 4, 3, activation)
         self.dec_score_head = nn.ModuleList(nn.Linear(hidden_dim, num_classes) for _ in group_sizes)
-        self.dec_bbox_head = nn.ModuleList([MLP(hidden_dim, hidden_dim, 4 * (reg_max + 1), 3, activation)])
+        head_count = len(group_sizes) if self.grouped_bbox_heads else 1
+        self.dec_bbox_head = nn.ModuleList(
+            MLP(hidden_dim, hidden_dim, 4 * (reg_max + 1), 3, activation) for _ in range(head_count)
+        )
 
         anchors = []
         for level, stride in enumerate(feat_strides):
@@ -163,7 +169,8 @@ class DetectionDecoder(nn.Module):
             output = self.decoder.loop_adapters[layer_idx](output)
             if layer_idx == 0:
                 base = (self.pre_bbox_head(output) + inverse_sigmoid(refs, 1e-5)).sigmoid()
-            corners = self.dec_bbox_head[0](output + previous) + corners
+            bbox_head = self.dec_bbox_head[group_idx if self.grouped_bbox_heads else 0]
+            corners = bbox_head(output + previous) + corners
             refs = refine_boxes(base, expectation(corners, bins), self.reg_scale)
             previous = output
         final_group = self.decoder.layer_to_group[-1]

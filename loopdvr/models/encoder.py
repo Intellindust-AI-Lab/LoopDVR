@@ -25,6 +25,8 @@ from torch.nn import functional as F
 def _activation(name):
     if name is None:
         return nn.Identity()
+    if name == "gelu":
+        return nn.GELU()
     if name == "silu":
         return nn.SiLU(inplace=True)
     if name == "relu":
@@ -170,7 +172,7 @@ class HybridEncoder(nn.Module):
     def __init__(
         self, in_channels, feat_strides, hidden_dim, nhead, dim_feedforward,
         use_encoder_idx, num_encoder_layers, expansion, depth_mult, act, eval_spatial_size,
-        dropout=0.0, csp_type="csp2", fuse_op="sum", pe_temperature=10000,
+        dropout=0.0, csp_type="csp2", fuse_op="sum", pe_temperature=10000, enc_act=None,
     ):
         super().__init__()
         if csp_type != "csp2" or fuse_op != "sum":
@@ -178,7 +180,7 @@ class HybridEncoder(nn.Module):
         if len(in_channels) != 3 or len(feat_strides) != 3 or any(c != hidden_dim for c in in_channels):
             raise ValueError("Expected three feature levels of width hidden_dim")
         self.use_encoder_idx = tuple(use_encoder_idx)
-        layer = TransformerEncoderLayer(hidden_dim, nhead, dim_feedforward, dropout, act)
+        layer = TransformerEncoderLayer(hidden_dim, nhead, dim_feedforward, dropout, enc_act or act)
         self.encoder = nn.ModuleList(
             TransformerEncoder(layer, num_encoder_layers) for _ in self.use_encoder_idx
         )

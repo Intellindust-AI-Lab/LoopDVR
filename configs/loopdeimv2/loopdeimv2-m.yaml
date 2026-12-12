@@ -1,0 +1,33 @@
+model_id: Loop-DEIMv2-M
+family: loopdeimv2
+task: det
+input_size: [640, 640]
+mean: [0.485, 0.456, 0.406]
+std: [0.229, 0.224, 0.225]
+partition:
+  backbone: [[0, 2], [2, 4], [4, 6], [6, 8], [8, 10], [10, 12]]
+  decoder: [[0, 2], [2, 4]]
+backbone:
+  variant: vit_tinyplus
+  embed_dim: 256
+  num_heads: 4
+  taps: [3, 7, 11]
+  sta_width: 16
+  hidden_dim: 256
+encoder:
+  in_channels: [256, 256, 256]
+  feat_strides: [8, 16, 32]
+  hidden_dim: 256
+  nhead: 8
+  dim_feedforward: 512
+  use_encoder_idx: [2]
+  num_encoder_layers: 1
+  expansion: 0.67
+  depth_mult: 1
+  act: silu
+  enc_act: gelu
+decoder:
+  hidden_dim: 256
+  dim_feedforward: 512
+  adapter_hidden_dim: 256
+  num_queries: 300

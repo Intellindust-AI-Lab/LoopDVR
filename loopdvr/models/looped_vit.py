@@ -90,10 +90,10 @@ def _apply_rope(x: torch.Tensor, sin: torch.Tensor, cos: torch.Tensor) -> torch.
 
 
 class RopeAttention(nn.Module):
-    def __init__(self, dim: int, num_heads: int):
+    def __init__(self, dim: int, num_heads: int, qkv_layer=nn.Linear):
         super().__init__()
         self.num_heads = num_heads
-        self.qkv = nn.Linear(dim, 3 * dim)
+        self.qkv = qkv_layer(dim, 3 * dim)
         self.proj = nn.Linear(dim, dim)
 
     def forward(self, x, rope):
@@ -101,9 +101,10 @@ class RopeAttention(nn.Module):
         qkv = self.qkv(x).reshape(batch, tokens, 3, self.num_heads, dim // self.num_heads)
         query, key, value = (tensor.transpose(1, 2) for tensor in qkv.unbind(2))
         sin, cos = rope
-        # The register token precedes the spatial tokens and has no rotary embedding.
-        query = torch.cat((query[:, :, :1], _apply_rope(query[:, :, 1:], sin, cos)), dim=2)
-        key = torch.cat((key[:, :, :1], _apply_rope(key[:, :, 1:], sin, cos)), dim=2)
+        # RoPE covers spatial tokens only. DINOv3 also prepends storage tokens.
+        prefix = tokens - sin.shape[-2]
+        query = torch.cat((query[:, :, :prefix], _apply_rope(query[:, :, prefix:], sin, cos)), dim=2)
+        key = torch.cat((key[:, :, :prefix], _apply_rope(key[:, :, prefix:], sin, cos)), dim=2)
         output = F.scaled_dot_product_attention(query, key, value)
         return self.proj(output.transpose(1, 2).reshape(batch, tokens, dim))
 
